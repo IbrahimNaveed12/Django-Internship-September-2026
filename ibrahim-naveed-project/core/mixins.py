@@ -6,6 +6,14 @@ class BootstrapFormMixin:
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self._apply_field_styles()
+
+    def full_clean(self):
+        super().full_clean()
+        self._apply_field_styles()
+
+    def _apply_field_styles(self):
+        errors = self._errors or {}
         for name, field in self.fields.items():
             widget = field.widget
             if isinstance(widget, forms.HiddenInput):
@@ -23,7 +31,7 @@ class BootstrapFormMixin:
                 base_cls = 'form-control'
 
             classes = f'{existing} {base_cls}'.strip()
-            has_errors = self.is_bound and bool(self.errors.get(name))
+            has_errors = self.is_bound and bool(errors.get(name))
             if has_errors:
                 classes = f'{classes} is-invalid'.strip()
             widget.attrs['class'] = classes
