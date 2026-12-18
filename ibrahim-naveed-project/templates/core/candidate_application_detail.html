@@ -88,7 +88,7 @@
                 {% if slot.candidate_confirmed %}
                   <span class="ht-badge ht-badge-hired"><i class="bi bi-check-lg me-1"></i>Attendance confirmed</span>
                 {% else %}
-                  <form method="post" action="{% url 'core:candidate_interview_confirm' slot.pk %}">
+                  <form method="post" action="{% url 'core:candidate_interview_confirm' slot.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <button type="submit" class="btn btn-primary btn-sm">Confirm attendance</button>
                   </form>

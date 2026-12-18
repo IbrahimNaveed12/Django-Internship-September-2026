@@ -21,7 +21,7 @@
 {% if application.status == 'HIRED' and application.job.status == 'OPEN' %}
   <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>Candidate marked as Hired. Would you like to close this job listing now?</div>
-    <form method="post" action="{% url 'core:recruiter_job_status' application.job.pk %}">
+    <form method="post" action="{% url 'core:recruiter_job_status' application.job.pk %}" data-disable-on-submit>
       {% csrf_token %}
       <input type="hidden" name="action" value="close">
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
@@ -97,38 +97,38 @@
       {% else %}
         <div class="d-flex flex-wrap gap-2 mb-3">
           {% if application.status == 'APPLIED' %}
-            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}">
+            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}" data-disable-on-submit>
               {% csrf_token %}
               <input type="hidden" name="status" value="SHORTLISTED">
               <button type="submit" class="btn btn-primary btn-sm">Shortlist candidate</button>
             </form>
-            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}">
+            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}" data-disable-on-submit>
               {% csrf_token %}
               <input type="hidden" name="status" value="REJECTED">
               <button type="submit" class="btn btn-outline-danger btn-sm">Reject</button>
             </form>
           {% elif application.status == 'SHORTLISTED' %}
             {% if has_scheduled_interview %}
-              <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}">
+              <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}" data-disable-on-submit>
                 {% csrf_token %}
                 <input type="hidden" name="status" value="INTERVIEW">
                 <button type="submit" class="btn btn-primary btn-sm">Move to Interview</button>
               </form>
             {% endif %}
             <a href="{% url 'core:recruiter_interview_create' application.pk %}" class="btn btn-primary btn-sm">Schedule interview</a>
-            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}">
+            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}" data-disable-on-submit>
               {% csrf_token %}
               <input type="hidden" name="status" value="REJECTED">
               <button type="submit" class="btn btn-outline-danger btn-sm">Reject</button>
             </form>
           {% elif application.status == 'INTERVIEW' %}
-            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}">
+            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}" data-disable-on-submit>
               {% csrf_token %}
               <input type="hidden" name="status" value="HIRED">
               <button type="submit" class="btn btn-success btn-sm">Mark Hired</button>
             </form>
             <a href="{% url 'core:recruiter_interview_create' application.pk %}" class="btn btn-outline-primary btn-sm">Add interview slot</a>
-            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}">
+            <form method="post" action="{% url 'core:recruiter_application_status' application.pk %}" data-disable-on-submit>
               {% csrf_token %}
               <input type="hidden" name="status" value="REJECTED">
               <button type="submit" class="btn btn-outline-danger btn-sm">Reject</button>
@@ -156,7 +156,7 @@
               <div class="small text-muted mb-2">{{ slot.get_mode_display }} &middot; {{ slot.duration_minutes }} min</div>
               {% if slot.status == 'SCHEDULED' %}
                 <div class="d-flex gap-2">
-                  <form method="post" action="{% url 'core:recruiter_interview_complete' slot.pk %}">
+                  <form method="post" action="{% url 'core:recruiter_interview_complete' slot.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
                     <button type="submit" class="btn btn-outline-success btn-sm">Complete</button>

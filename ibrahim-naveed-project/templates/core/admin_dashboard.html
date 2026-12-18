@@ -79,7 +79,7 @@
               <td class="small">{{ company.industry }}</td>
               <td class="small">{{ company.location }}</td>
               <td class="text-end">
-                <form method="post">
+                <form method="post" data-disable-on-submit>
                   {% csrf_token %}
                   <input type="hidden" name="company_id" value="{{ company.pk }}">
                   <input type="hidden" name="action" value="verify">
@@ -116,7 +116,7 @@
             <td class="small text-muted">{{ company.owner.username }}</td>
             <td class="small">{{ company.location }}</td>
             <td class="text-end">
-              <form method="post">
+              <form method="post" data-disable-on-submit>
                 {% csrf_token %}
                 <input type="hidden" name="company_id" value="{{ company.pk }}">
                 <input type="hidden" name="action" value="unverify">

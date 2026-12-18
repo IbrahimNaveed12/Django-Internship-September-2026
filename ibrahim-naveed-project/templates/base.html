@@ -80,7 +80,7 @@
                 <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}">Change password</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
-                  <form method="post" action="{% url 'accounts:logout' %}" class="px-3 py-1">
+                  <form method="post" action="{% url 'accounts:logout' %}" class="px-3 py-1" data-disable-on-submit>
                     {% csrf_token %}
                     <button type="submit" class="btn btn-sm btn-outline-danger w-100">Log out</button>
                   </form>

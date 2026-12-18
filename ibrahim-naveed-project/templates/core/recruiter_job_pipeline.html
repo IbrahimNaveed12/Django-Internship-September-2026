@@ -43,13 +43,13 @@
               <div class="d-flex flex-wrap gap-1 pt-2 border-top">
                 <a href="{% url 'core:recruiter_application_detail' app.pk %}" class="btn btn-outline-secondary btn-sm">Details</a>
                 {% if app.status == 'APPLIED' %}
-                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}">
+                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <input type="hidden" name="status" value="SHORTLISTED">
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
                     <button type="submit" class="btn btn-outline-primary btn-sm">Shortlist</button>
                   </form>
-                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}">
+                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <input type="hidden" name="status" value="REJECTED">
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
@@ -57,7 +57,7 @@
                   </form>
                 {% elif app.status == 'SHORTLISTED' %}
                   {% if app.scheduled_interviews > 0 %}
-                    <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}">
+                    <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}" data-disable-on-submit>
                       {% csrf_token %}
                       <input type="hidden" name="status" value="INTERVIEW">
                       <input type="hidden" name="next" value="{{ request.get_full_path }}">
@@ -66,20 +66,20 @@
                   {% else %}
                     <a href="{% url 'core:recruiter_interview_create' app.pk %}" class="btn btn-outline-primary btn-sm">Schedule interview</a>
                   {% endif %}
-                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}">
+                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <input type="hidden" name="status" value="REJECTED">
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
                     <button type="submit" class="btn btn-outline-danger btn-sm">Reject</button>
                   </form>
                 {% elif app.status == 'INTERVIEW' %}
-                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}">
+                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <input type="hidden" name="status" value="HIRED">
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
                     <button type="submit" class="btn btn-outline-success btn-sm">Mark Hired</button>
                   </form>
-                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}">
+                  <form method="post" action="{% url 'core:recruiter_application_status' app.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <input type="hidden" name="status" value="REJECTED">
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">

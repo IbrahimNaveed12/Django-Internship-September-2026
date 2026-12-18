@@ -38,7 +38,7 @@
               <div class="d-flex flex-wrap gap-2">
                 <a href="{% url 'core:resume_download' resume.pk %}" target="_blank" class="btn btn-outline-secondary btn-sm">View PDF</a>
                 {% if profile.current_resume_id != resume.id %}
-                  <form method="post" action="{% url 'core:resume_make_current' resume.pk %}">
+                  <form method="post" action="{% url 'core:resume_make_current' resume.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <button type="submit" class="btn btn-outline-primary btn-sm">Set default</button>
                   </form>

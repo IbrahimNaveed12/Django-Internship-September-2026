@@ -39,7 +39,7 @@
               </td>
               <td class="text-end">
                 <div class="d-inline-flex gap-1">
-                  <form method="post" action="{% url 'core:recruiter_interview_complete' slot.pk %}">
+                  <form method="post" action="{% url 'core:recruiter_interview_complete' slot.pk %}" data-disable-on-submit>
                     {% csrf_token %}
                     <button type="submit" class="btn btn-outline-success btn-sm">Complete</button>
                   </form>

@@ -66,7 +66,7 @@
         {% else %}
           <a href="{% url 'core:job_apply' job.slug %}" class="btn btn-primary w-100 mb-2">Apply now</a>
         {% endif %}
-        <form method="post" action="{% url 'core:job_save_toggle' job.slug %}">
+        <form method="post" action="{% url 'core:job_save_toggle' job.slug %}" data-disable-on-submit>
           {% csrf_token %}
           <button type="submit" class="btn btn-outline-secondary w-100">
             {% if is_saved %}

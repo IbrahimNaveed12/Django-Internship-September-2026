@@ -10,7 +10,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-        <form method="post" id="htConfirmForm">
+        <form method="post" id="htConfirmForm" data-disable-on-submit>
           {% csrf_token %}
           <button type="submit" class="btn btn-danger" id="htConfirmSubmit">Confirm</button>
         </form>

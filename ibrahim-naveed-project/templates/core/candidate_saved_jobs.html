@@ -21,7 +21,7 @@
           <div class="small text-muted mb-3 tabular-nums">Saved {{ saved.saved_at|date:"M d, Y" }}</div>
           <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center gap-2">
             <a href="{% url 'core:job_detail' saved.job.slug %}" class="btn btn-outline-primary btn-sm">View job</a>
-            <form method="post" action="{% url 'core:job_save_toggle' saved.job.slug %}">
+            <form method="post" action="{% url 'core:job_save_toggle' saved.job.slug %}" data-disable-on-submit>
               {% csrf_token %}
               <input type="hidden" name="next" value="{{ request.get_full_path }}">
               <button type="submit" class="btn btn-outline-secondary btn-sm">Remove</button>
