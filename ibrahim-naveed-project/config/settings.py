@@ -9,6 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', default=False, cast=bool)
+FORMS_URLFIELD_ASSUME_HTTPS = True
 
 if not DEBUG and SECRET_KEY.startswith('django-insecure'):
     raise ImproperlyConfigured('SECRET_KEY must not start with django-insecure when DEBUG is False.')
