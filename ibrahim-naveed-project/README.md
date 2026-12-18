@@ -204,6 +204,17 @@ The suite covers account and role behavior, model constraints, business services
 
 Free web services sleep after inactivity, so the first request can be slow. Free Render PostgreSQL databases expire after a limited period; check Render's current documentation and the database expiry before the grading date. Verify these instructions against the current Render documentation before deployment. For HSTS browser preload eligibility, use `SECURE_HSTS_PRELOAD=True`, a max-age of at least one year, and HTTPS throughout the site.
 
+## Preparing a pull request
+
+The project branch is `project/ibrahim-naveed`. After reviewing the changes and completing the manual screenshot checklist, push this branch to your fork and open a pull request from that fork to `JAMWAHSTUDIOS/Django-Internship-September-2026`. Example commands (run only when you are ready to publish):
+
+```bash
+git remote add origin https://github.com/IbrahimNaveed12/Django-Internship-September-2026.git
+git push -u origin project/ibrahim-naveed
+```
+
+Do not open the pull request until the screenshot inventory and final checklist in `PROGRESS.md` are complete.
+
 ## Security and design decisions
 
 - `.env` holds local secrets and is ignored by Git; `.env.example` contains only placeholders.
