@@ -206,7 +206,7 @@ def test_interview_confirmation_is_candidate_owned(client, application):
         application=application,
         starts_at=timezone.now() + timedelta(days=2),
         mode=InterviewSlot.Mode.ONLINE,
-        meeting_link='https://example.com/meeting',
+        meeting_link='https://hiretrack.demo/meeting',
     )
     client.force_login(application.candidate.user)
     response = client.post(
@@ -399,7 +399,7 @@ def test_recruiter_can_schedule_and_complete_interview(client, recruiter, applic
             'starts_at': start,
             'duration_minutes': '30',
             'mode': InterviewSlot.Mode.ONLINE,
-            'meeting_link': 'https://example.com/interview',
+            'meeting_link': 'https://hiretrack.demo/interview',
             'location': '',
             'instructions': 'Join from your computer.',
         },

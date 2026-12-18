@@ -48,7 +48,7 @@ class SignupForm(BootstrapFormMixin, UserCreationForm):
         })
         self.fields['email'].widget.attrs.update({
             'autocomplete': 'email',
-            'placeholder': 'you@example.com',
+            'placeholder': 'you@company.com',
         })
         self.fields['first_name'].widget.attrs.update({'autocomplete': 'given-name'})
         self.fields['last_name'].widget.attrs.update({'autocomplete': 'family-name'})

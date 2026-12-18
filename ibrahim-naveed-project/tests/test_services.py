@@ -150,7 +150,7 @@ def test_schedule_interview_moves_shortlisted_application_to_interview(
             'starts_at': timezone.now() + timedelta(days=2),
             'duration_minutes': 30,
             'mode': InterviewSlot.Mode.ONLINE,
-            'meeting_link': 'https://example.com/interview',
+            'meeting_link': 'https://hiretrack.demo/interview',
         },
     )
     application.refresh_from_db()

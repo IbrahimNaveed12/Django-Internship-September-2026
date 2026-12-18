@@ -93,7 +93,7 @@ def test_interview_rejects_past_start(application):
         application=application,
         starts_at=timezone.now() - timedelta(days=1),
         mode=InterviewSlot.Mode.ONLINE,
-        meeting_link='https://example.com/meeting',
+        meeting_link='https://hiretrack.demo/meeting',
     )
     with pytest.raises(ValidationError) as error:
         slot.full_clean()
@@ -129,7 +129,7 @@ def test_interview_slots_cannot_overlap_for_company(application, recruiter):
         scheduled_by=recruiter,
         starts_at=starts_at,
         mode=InterviewSlot.Mode.ONLINE,
-        meeting_link='https://example.com/meeting-1',
+        meeting_link='https://hiretrack.demo/meeting-1',
     )
     other_profile = make_candidate(username='another-candidate')
     other_job = make_job(company=application.job.company, title='Another role')
@@ -138,7 +138,7 @@ def test_interview_slots_cannot_overlap_for_company(application, recruiter):
         application=other_application,
         starts_at=starts_at + timedelta(minutes=15),
         mode=InterviewSlot.Mode.ONLINE,
-        meeting_link='https://example.com/meeting-2',
+        meeting_link='https://hiretrack.demo/meeting-2',
     )
     with pytest.raises(ValidationError) as error:
         slot.full_clean()

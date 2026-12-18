@@ -151,7 +151,7 @@ class InterviewSlotForm(BootstrapFormMixin, forms.ModelForm):
                 attrs={'type': 'datetime-local'},
                 format='%Y-%m-%dT%H:%M',
             ),
-            'meeting_link': forms.URLInput(attrs={'placeholder': 'https://meet.example.com/...'}),
+            'meeting_link': forms.URLInput(attrs={'placeholder': 'https://meet.hiretrack.demo/...'}),
             'location': forms.TextInput(attrs={'placeholder': 'Office address and room'}),
             'instructions': forms.Textarea(attrs={'rows': 3}),
         }

@@ -215,7 +215,7 @@ def test_recruiter_can_schedule_and_cancel_interview(recruiter, application):
             'starts_at': (timezone.now() + timedelta(days=3)).isoformat(),
             'duration_minutes': 30,
             'mode': InterviewSlot.Mode.ONLINE,
-            'meeting_link': 'https://example.com/review',
+            'meeting_link': 'https://hiretrack.demo/review',
         },
         format='json',
     )
@@ -232,7 +232,7 @@ def test_candidate_can_confirm_owned_interview(authenticated_api_client, applica
         application=application,
         starts_at=timezone.now() + timedelta(days=2),
         mode=InterviewSlot.Mode.ONLINE,
-        meeting_link='https://example.com/meeting',
+        meeting_link='https://hiretrack.demo/meeting',
     )
     response = authenticated_api_client.post(f'/api/interviews/{slot.pk}/confirm/')
     assert response.status_code == 200
