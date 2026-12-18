@@ -174,6 +174,10 @@ a:hover {
 }
 
 @media (max-width: 767.98px) {
+    .navbar-toggler {
+        min-height: 44px;
+    }
+
     .btn,
     .nav-link,
     .form-control,

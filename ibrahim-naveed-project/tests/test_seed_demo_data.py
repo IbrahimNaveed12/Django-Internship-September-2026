@@ -42,6 +42,11 @@ def test_seed_demo_data_is_repeatable_and_resettable(db, monkeypatch):
     assert User.objects.get(username='demo_recruiter').check_password('Demo@12345')
     assert User.objects.get(username='demo_candidate').check_password('Demo@12345')
     first_counts = _demo_counts()
+    demo_interviews = InterviewSlot.objects.filter(
+        application__job__company__owner__username__startswith='demo_recruiter'
+    )
+    assert demo_interviews.count() == 5
+    assert not demo_interviews.exclude(mode=InterviewSlot.Mode.PHONE, meeting_link='').exists()
     call_command('seed_demo_data', stdout=StringIO())
     assert _demo_counts() == first_counts
     assert User.objects.get(username='demo_recruiter').check_password('Demo@12345')

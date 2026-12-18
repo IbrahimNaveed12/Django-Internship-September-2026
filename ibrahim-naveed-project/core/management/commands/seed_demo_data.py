@@ -415,9 +415,8 @@ class Command(BaseCommand):
                 defaults={
                     'scheduled_by': recruiter,
                     'duration_minutes': 45,
-                    'mode': InterviewSlot.Mode.ONLINE,
-                    'meeting_link': f'https://meet.hiretrack.demo/interviews/{application.pk}',
-                    'instructions': 'Please join a few minutes early.',
+                    'mode': InterviewSlot.Mode.PHONE,
+                    'instructions': 'The recruiter will call using the phone number in your profile.',
                     'status': InterviewSlot.Status.SCHEDULED,
                     'candidate_confirmed': index % 2 == 0,
                 },
