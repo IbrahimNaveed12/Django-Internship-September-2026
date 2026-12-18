@@ -162,6 +162,16 @@ pytest --cov=accounts --cov=core --cov=api --cov-report=term-missing
 ruff check .
 ```
 
+On Windows, if `runserver` fails with `PermissionError: [WinError 5]` while Django reads `HKCU\Console` to configure colors, retry from PowerShell with temporary no-color environment variables:
+
+```powershell
+$env:WT_SESSION = 'codex'
+$env:DJANGO_COLORS = 'nocolor'
+python manage.py runserver
+```
+
+After stopping the server, clear the temporary values with `Remove-Item Env:\WT_SESSION,Env:\DJANGO_COLORS`.
+
 ## Environment variables
 
 | Name | Required | Example | Purpose |
