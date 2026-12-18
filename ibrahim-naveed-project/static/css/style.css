@@ -1,0 +1,16 @@
+/* HireTrack base styles */
+:root {
+    --ht-primary: #4F46E5;
+    --ht-primary-hover: #4338CA;
+    --ht-bg: #F8FAFC;
+    --ht-text: #0F172A;
+    --ht-muted: #64748B;
+    --ht-border: #E2E8F0;
+    --ht-radius: 12px;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--ht-bg);
+    color: var(--ht-text);
+}
