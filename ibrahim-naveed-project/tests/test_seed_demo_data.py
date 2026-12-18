@@ -39,9 +39,12 @@ def test_seed_demo_data_is_repeatable_and_resettable(db, monkeypatch):
     monkeypatch.delenv('DJANGO_SUPERUSER_USERNAME', raising=False)
     monkeypatch.delenv('DJANGO_SUPERUSER_PASSWORD', raising=False)
     call_command('seed_demo_data', stdout=StringIO())
+    assert User.objects.get(username='demo_recruiter').check_password('Demo@12345')
+    assert User.objects.get(username='demo_candidate').check_password('Demo@12345')
     first_counts = _demo_counts()
     call_command('seed_demo_data', stdout=StringIO())
     assert _demo_counts() == first_counts
+    assert User.objects.get(username='demo_recruiter').check_password('Demo@12345')
     assert first_counts[:6] == (11, 3, 15, 8, 8, 20)
     call_command('seed_demo_data', '--reset', stdout=StringIO())
     assert _demo_counts() == first_counts

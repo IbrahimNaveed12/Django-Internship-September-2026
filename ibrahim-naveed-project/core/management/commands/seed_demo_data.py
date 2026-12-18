@@ -132,6 +132,13 @@ def _user_data(role, first_name, last_name, email, phone):
     }
 
 
+def _ensure_demo_password(user):
+    """Make documented demo accounts usable without resetting custom passwords."""
+    if not user.check_password(DEMO_PASSWORD):
+        user.set_password(DEMO_PASSWORD)
+        user.save(update_fields=['password'])
+
+
 class Command(BaseCommand):
     """Create repeatable demo accounts and hiring data for local review."""
 
@@ -199,6 +206,7 @@ class Command(BaseCommand):
                     f'+92 300 555 01{index:02d}',
                 ),
             )
+            _ensure_demo_password(user)
             recruiters.append(user)
         return recruiters
 
@@ -285,6 +293,7 @@ class Command(BaseCommand):
                     f'+92 321 555 02{index:02d}',
                 ),
             )
+            _ensure_demo_password(user)
             candidates.append(user)
         return candidates
 
