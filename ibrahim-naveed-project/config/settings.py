@@ -189,6 +189,11 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
+    'ENUM_NAME_OVERRIDES': {
+        'JobStatusEnum': 'core.models.JobPost.Status',
+        'ApplicationStatusEnum': 'core.models.Application.Status',
+        'InterviewStatusEnum': 'core.models.InterviewSlot.Status',
+    },
 }
 
 LOGGING = {
