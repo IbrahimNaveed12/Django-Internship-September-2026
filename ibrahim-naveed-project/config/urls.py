@@ -8,6 +8,7 @@ urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     path('accounts/', include('accounts.urls')),
     path('dashboard/', dashboard_redirect_view, name='dashboard'),
+    path('api/', include('api.urls')),
     path('', include('core.urls')),
 ]
 
