@@ -16,7 +16,21 @@ An end-to-end Django job portal and applicant tracking system for candidates, re
 
 ## Screenshots
 
-Real screenshots are pending the Phase 14 capture pass. The required files and captions are tracked in `PROGRESS.md`; no mock images are used.
+| View | Preview | View | Preview |
+| --- | --- | --- | --- |
+| Home page (desktop) | ![Home page](screenshots/01-home.png) | Job search with filters | ![Job search](screenshots/02-job-search.png) |
+| Job detail page | ![Job detail](screenshots/03-job-detail.png) | Account signup | ![Signup](screenshots/04-signup.png) |
+| Candidate applications | ![Candidate applications](screenshots/05-candidate-dashboard-applications.png) | Application status timeline | ![Application timeline](screenshots/06-application-timeline.png) |
+| PDF resume upload & library | ![Resume upload](screenshots/07-resume-upload.png) | Recruiter dashboard & charts | ![Recruiter dashboard](screenshots/08-recruiter-dashboard.png) |
+| Post a job form | ![Job form](screenshots/09-job-form.png) | Five-stage hiring pipeline board | ![Pipeline board](screenshots/10-pipeline-board.png) |
+| Applicant review workspace | ![Applicant detail](screenshots/11-applicant-detail.png) | Interview scheduler form | ![Interview scheduler](screenshots/12-interview-scheduler.png) |
+| Platform admin dashboard | ![Admin dashboard](screenshots/13-admin-dashboard.png) | Swagger UI API documentation | ![Swagger docs](screenshots/14-swagger-docs.png) |
+| Mobile home (`390x844`) | ![Mobile home](screenshots/16-mobile-home.png) | Mobile job search (`390x844`) | ![Mobile job search](screenshots/17-mobile-job-search.png) |
+| Mobile pipeline board (`390x844`) | ![Mobile pipeline](screenshots/18-mobile-pipeline.png) | | |
+
+<!-- Uncomment after capturing `screenshots/15-pytest-passing.png` in PowerShell:
+| Pytest suite passing | ![Pytest passing](screenshots/15-pytest-passing.png) |
+-->
 
 ## Features
 
