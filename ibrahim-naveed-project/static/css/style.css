@@ -143,6 +143,12 @@ a:hover {
     padding-bottom: 0.75rem;
 }
 
+@media (min-width: 1200px) {
+    .ht-pipeline-board {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
 .ht-pipeline-col {
     background-color: #F1F5F9;
     border: 1px solid var(--ht-border);
