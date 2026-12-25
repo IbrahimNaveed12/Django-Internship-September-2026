@@ -28,9 +28,9 @@ An end-to-end Django job portal and applicant tracking system for candidates, re
 | Mobile home (`390x844`) | ![Mobile home](screenshots/16-mobile-home.png) | Mobile job search (`390x844`) | ![Mobile job search](screenshots/17-mobile-job-search.png) |
 | Mobile pipeline board (`390x844`) | ![Mobile pipeline](screenshots/18-mobile-pipeline.png) | | |
 
-<!-- Uncomment after capturing `screenshots/15-pytest-passing.png` in PowerShell:
+ Uncomment after capturing `screenshots/15-pytest-passing.png` in PowerShell:
 | Pytest suite passing | ![Pytest passing](screenshots/15-pytest-passing.png) |
--->
+
 
 ## Features
 
