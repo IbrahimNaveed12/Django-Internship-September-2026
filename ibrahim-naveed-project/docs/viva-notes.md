@@ -29,7 +29,6 @@ HireTrack is a Django job portal and applicant tracking system with three roles:
 | `static/` | CSS, JavaScript, favicon and hero illustration |
 | `tests/` | pytest fixtures and tests grouped by behavior |
 | `plan.md` | Project scope, data model, route plan and delivery plan |
-| `PROGRESS.md` | Verified phases, gate results, decisions and handoff state |
 
 ## Four important request flows
 
@@ -96,7 +95,7 @@ HireTrack is a Django job portal and applicant tracking system with three roles:
 21. **How do interview rules work?** Slots must be future-dated, have mode-specific details, avoid same-company overlap, and be associated with an eligible application.
 22. **How is the demo seed repeatable?** The management command uses stable fixture identifiers and supports `--reset` for removing demo records before reseeding.
 23. **What does the test suite cover?** Models, business services, role-based web flows, API auth/permissions/actions, and seed idempotency/reset.
-24. **What is the current test result?** The recorded run is 112 passing tests and 86% aggregate coverage across accounts, core and api; see `PROGRESS.md` for exact commands and warnings.
+24. **What is the current test result?** The recorded run is 112 passing tests and 86% aggregate coverage across accounts, core and api.
 25. **What remains to verify?** The browser viewport review and real screenshots still need a reachable local browser session; never claim those were completed until captured.
 
 ## Five-minute demo script

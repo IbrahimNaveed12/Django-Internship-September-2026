@@ -205,7 +205,7 @@ After stopping the server, clear the temporary values with `Remove-Item Env:\WT_
 
 ## Testing
 
-The suite covers account and role behavior, model constraints, business services, web flows, API permissions/actions, and seed idempotency/reset. The last recorded run passed **112 tests** with **86% overall coverage** across `accounts`, `core`, and `api`. See `PROGRESS.md` for gate output and caveats.
+The suite covers account and role behavior, model constraints, business services, web flows, API permissions/actions, and seed idempotency/reset. The last recorded run passed **112 tests** with **86% overall coverage** across `accounts`, `core`, and `api`.
 
 ## Deployment on Render
 
@@ -226,8 +226,6 @@ The project branch is `project/ibrahim-naveed`. After reviewing the changes and 
 git remote add origin https://github.com/IbrahimNaveed12/Django-Internship-September-2026.git
 git push -u origin project/ibrahim-naveed
 ```
-
-Do not open the pull request until the screenshot inventory and final checklist in `PROGRESS.md` are complete.
 
 ## Security and design decisions
 
