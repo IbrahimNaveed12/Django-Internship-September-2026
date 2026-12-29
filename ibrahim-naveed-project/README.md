@@ -8,8 +8,8 @@ An end-to-end Django job portal and applicant tracking system for candidates, re
 
 ## Live demo
 
-- **Application:** https://YOUR-APP-NAME.onrender.com (replace after deployment)
-- **API documentation:** https://YOUR-APP-NAME.onrender.com/api/docs/
+- **Application:** https://ibrahim-naveed-project.vercel.app
+- **API documentation:** https://ibrahim-naveed-project.vercel.app/api/docs/
 - **Demo candidate:** `demo_candidate` / `Demo@12345`
 - **Demo recruiter:** `demo_recruiter` / `Demo@12345`
 - Demo accounts are for demonstration only. The seed command does not create a platform admin unless deployment environment credentials are provided.
@@ -29,6 +29,7 @@ An end-to-end Django job portal and applicant tracking system for candidates, re
 | Mobile pipeline board (`390x844`) | ![Mobile pipeline](screenshots/18-mobile-pipeline.png) | | |
 
  Uncomment after capturing `screenshots/15-pytest-passing.png` in PowerShell:
+Uncomment after capturing `screenshots/15-pytest-passing.png` in PowerShell:
 | Pytest suite passing | ![Pytest passing](screenshots/15-pytest-passing.png) |
 
 
