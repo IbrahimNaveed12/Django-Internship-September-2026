@@ -9,10 +9,17 @@ An end-to-end Django job portal and applicant tracking system for candidates, re
 ## Live demo
 
 - **Application:** https://ibrahim-naveed-project.vercel.app
-- **API documentation:** https://ibrahim-naveed-project.vercel.app/api/docs/
-- **Demo candidate:** `demo_candidate` / `Demo@12345`
-- **Demo recruiter:** `demo_recruiter` / `Demo@12345`
-- Demo accounts are for demonstration only. The seed command does not create a platform admin unless deployment environment credentials are provided.
+- **API documentation (Swagger UI):** https://ibrahim-naveed-project.vercel.app/api/docs/
+- **ReDoc:** https://ibrahim-naveed-project.vercel.app/api/redoc/
+- **OpenAPI schema:** https://ibrahim-naveed-project.vercel.app/api/schema/
+- **Health check:** https://ibrahim-naveed-project.vercel.app/healthz/
+
+| Role | Username | Password | Name / company |
+| --- | --- | --- | --- |
+| Candidate | `demo_candidate` | `Demo@12345` | Sara Malik |
+| Recruiter | `demo_recruiter` | `Demo@12345` | Areeba Siddiqui / Nova Harbor Labs |
+
+Demo accounts are for demonstration only. Additional seeded accounts (`demo_recruiter2`–`3`, `demo_candidate2`–`8`) share the same demo password. The seed command does not create a platform admin unless deployment environment credentials are provided.
 
 ## Screenshots
 
@@ -28,8 +35,6 @@ An end-to-end Django job portal and applicant tracking system for candidates, re
 | Mobile home (`390x844`) | ![Mobile home](screenshots/16-mobile-home.png) | Mobile job search (`390x844`) | ![Mobile job search](screenshots/17-mobile-job-search.png) |
 | Mobile pipeline board (`390x844`) | ![Mobile pipeline](screenshots/18-mobile-pipeline.png) | | |
 
- Uncomment after capturing `screenshots/15-pytest-passing.png` in PowerShell:
-Uncomment after capturing `screenshots/15-pytest-passing.png` in PowerShell:
 | Pytest suite passing | ![Pytest passing](screenshots/15-pytest-passing.png) |
 
 
@@ -127,7 +132,7 @@ All endpoints are rooted at `/api/`.
 Get a token with a demo username and password:
 
 ```bash
-curl -X POST https://YOUR-APP-NAME.onrender.com/api/auth/token/ \
+curl -X POST https://ibrahim-naveed-project.vercel.app/api/auth/token/ \
   -H "Content-Type: application/json" \
   -d '{"username":"demo_candidate","password":"Demo@12345"}'
 ```
@@ -135,7 +140,7 @@ curl -X POST https://YOUR-APP-NAME.onrender.com/api/auth/token/ \
 Use the returned `access` token on protected requests:
 
 ```bash
-curl https://YOUR-APP-NAME.onrender.com/api/jobs/ \
+curl https://ibrahim-naveed-project.vercel.app/api/jobs/ \
   -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
 ```
 
@@ -193,13 +198,12 @@ After stopping the server, clear the temporary values with `Remove-Item Env:\WT_
 | --- | --- | --- | --- |
 | `SECRET_KEY` | Yes | Generate a new Django key | Django signing and cryptographic functions |
 | `DEBUG` | No | `True` locally, `False` in production | Enables development diagnostics |
-| `ALLOWED_HOSTS` | Production | `your-app.onrender.com` | Host header allowlist |
-| `CSRF_TRUSTED_ORIGINS` | Production | `https://your-app.onrender.com` | Trusted HTTPS form origins |
-| `DATABASE_URL` | No | `sqlite:///db.sqlite3` | Database connection; use Render’s internal PostgreSQL URL in production |
-| `SECURE_SSL_REDIRECT` | Production | `True` | Redirect HTTP requests to HTTPS |
-| `SECURE_HSTS_SECONDS` | Production | `3600` for the project check | HSTS max-age in seconds |
-| `SECURE_HSTS_PRELOAD` | Optional | `False` locally | Enable the HSTS preload directive only when using at least 31536000 seconds and HTTPS everywhere |
-| `PYTHON_VERSION` | Render | `3.12.10` | Match the local Python version |
+| `ALLOWED_HOSTS` | Production | `ibrahim-naveed-project.vercel.app` | Host header allowlist |
+| `CSRF_TRUSTED_ORIGINS` | Production | `https://ibrahim-naveed-project.vercel.app` | Trusted HTTPS form origins |
+| `DATABASE_URL` | Yes (prod) | PostgreSQL URL from Neon (kept secret) | Database connection; SQLite is used only as a local fallback |
+| `SECURE_SSL_REDIRECT` | Production | `False` on Vercel | Vercel terminates HTTPS at the edge |
+| `SECURE_HSTS_SECONDS` | Optional | `3600` (default in production) | HSTS max-age in seconds |
+| `SECURE_HSTS_PRELOAD` | Optional | `False` locally | Enable HSTS preload only with at least 31536000 seconds and HTTPS everywhere |
 | `DJANGO_SUPERUSER_USERNAME` | Optional | Set privately | Optional admin account created by the seed command |
 | `DJANGO_SUPERUSER_EMAIL` | Optional | Set privately | Optional admin account email |
 | `DJANGO_SUPERUSER_PASSWORD` | Optional | Set privately | Optional admin password; never commit it |
@@ -208,16 +212,39 @@ After stopping the server, clear the temporary values with `Remove-Item Env:\WT_
 
 The suite covers account and role behavior, model constraints, business services, web flows, API permissions/actions, and seed idempotency/reset. The last recorded run passed **112 tests** with **86% overall coverage** across `accounts`, `core`, and `api`.
 
-## Deployment on Render
+## Deployment (Vercel + Neon PostgreSQL)
 
-1. Deploy from MY FORK (`IbrahimNaveed12/Django-Internship-September-2026`, branch `project/ibrahim-naveed`), because Render cannot access the Jamwah repo. Set **Root Directory** to `ibrahim-naveed-project`.
-2. Create a PostgreSQL database first, then a Web Service. Use the database's **Internal Database URL** as `DATABASE_URL`.
-3. **Build Command:** `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate && python manage.py seed_demo_data`
-4. **Start Command:** `gunicorn config.wsgi:application`
-5. Set `SECRET_KEY` (generate with `python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"`), `DEBUG=False`, `ALLOWED_HOSTS=<your-app>.onrender.com`, `CSRF_TRUSTED_ORIGINS=https://<your-app>.onrender.com`, `DATABASE_URL`, `SECURE_SSL_REDIRECT=True`, and `PYTHON_VERSION=3.12.10`. Optionally set `DJANGO_SUPERUSER_USERNAME/EMAIL/PASSWORD` privately for the admin account created by the seed command.
-6. **Health Check Path:** `/healthz/`.
+The live site is deployed on **Vercel (Hobby plan)** running Django's WSGI application (`config.wsgi:application`) as a serverless function, backed by **Neon PostgreSQL**. The repository also retains a Gunicorn-ready configuration (`gunicorn` in `requirements.txt` and `config/wsgi.py`) for traditional hosts such as Render.
 
-Free web services sleep after inactivity, so the first request can be slow. Free Render PostgreSQL databases expire after a limited period; check Render's current documentation and the database expiry before the grading date. Verify these instructions against the current Render documentation before deployment. For HSTS browser preload eligibility, use `SECURE_HSTS_PRELOAD=True`, a max-age of at least one year, and HTTPS throughout the site.
+### 1. Environment variables in Vercel (Production)
+
+Configure these environment variable names in the Vercel project settings (never commit their values):
+
+- `DATABASE_URL` (Neon PostgreSQL connection string)
+- `SECRET_KEY` (generated Django secret key; must not start with `django-insecure` when `DEBUG=False`)
+- `DEBUG` (`False`)
+- `ALLOWED_HOSTS` (`ibrahim-naveed-project.vercel.app`)
+- `CSRF_TRUSTED_ORIGINS` (`https://ibrahim-naveed-project.vercel.app`)
+- `SECURE_SSL_REDIRECT` (`False` — Vercel handles HTTPS termination)
+
+### 2. One-time database setup (run locally against Neon)
+
+From `ibrahim-naveed-project/` with `DATABASE_URL` set in your shell environment only:
+
+```powershell
+python manage.py migrate
+python manage.py seed_demo_data
+```
+
+Database connection health checks (`conn_health_checks=True`) are enabled in `config/settings.py` so stale pooled connections recover cleanly after Neon scales to zero when idle.
+
+### 3. Deploy updates
+
+Link the project from `ibrahim-naveed-project/` with the Vercel CLI (`npx vercel --prod`) or push to the connected Git branch (`project/ibrahim-naveed`). Keep `.vercel`, `.env`, and `.env.*` (except `.env.example`) out of Git.
+
+### 4. Health check
+
+- `/healthz/` returns `200 OK` with body `ok`.
 
 ## Preparing a pull request
 
@@ -239,7 +266,7 @@ git push -u origin project/ibrahim-naveed
 
 ## Design decisions
 
-The custom user model was created before the first migration to keep role-based identity consistent. The services layer avoids duplicating validation across web and REST endpoints. Resume bytes live in the database because Render's free web service has ephemeral disk storage. API serializers expose resume metadata, not the file bytes.
+The custom user model was created before the first migration to keep role-based identity consistent. The services layer avoids duplicating validation across web and REST endpoints. Resume bytes live in PostgreSQL because serverless and free-tier hosts do not provide persistent local disk storage. API serializers expose resume metadata, not the file bytes.
 
 ## Author
 
