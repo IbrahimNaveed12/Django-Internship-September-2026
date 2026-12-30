@@ -35,7 +35,7 @@ Demo accounts are for demonstration only. Additional seeded accounts (`demo_recr
 | Mobile home (`390x844`) | ![Mobile home](screenshots/16-mobile-home.png) | Mobile job search (`390x844`) | ![Mobile job search](screenshots/17-mobile-job-search.png) |
 | Mobile pipeline board (`390x844`) | ![Mobile pipeline](screenshots/18-mobile-pipeline.png) | | |
 
-| Pytest suite passing | ![Pytest passing](screenshots/15-pytest-passing.png) |
+**Pytest suite passing:** ![Pytest passing](screenshots/15-pytest-passing.png)
 
 
 ## Features
@@ -76,7 +76,7 @@ core/           Domain models, business services, web views and seed command
 templates/      Shared layout, account and role-based pages
 static/         CSS, JavaScript, favicon and hero illustration
 tests/          Model, service, view, API and seed-command tests
-docs/           Master specification and viva notes
+docs/           Viva notes
 ```
 
 The services layer in `core/services.py` centralizes resume validation, application creation, allowed status transitions, interview scheduling, and statistics. Web views and API actions use these rules so state changes are checked on the server.
@@ -185,7 +185,7 @@ ruff check .
 On Windows, if `runserver` fails with `PermissionError: [WinError 5]` while Django reads `HKCU\Console` to configure colors, retry from PowerShell with temporary no-color environment variables:
 
 ```powershell
-$env:WT_SESSION = 'codex'
+$env:WT_SESSION = 'terminal'
 $env:DJANGO_COLORS = 'nocolor'
 python manage.py runserver
 ```
@@ -245,15 +245,6 @@ Link the project from `ibrahim-naveed-project/` with the Vercel CLI (`npx vercel
 ### 4. Health check
 
 - `/healthz/` returns `200 OK` with body `ok`.
-
-## Preparing a pull request
-
-The project branch is `project/ibrahim-naveed`. After reviewing the changes and completing the manual screenshot checklist, push this branch to your fork and open a pull request from that fork to `JAMWAHSTUDIOS/Django-Internship-September-2026`. Example commands (run only when you are ready to publish):
-
-```bash
-git remote add origin https://github.com/IbrahimNaveed12/Django-Internship-September-2026.git
-git push -u origin project/ibrahim-naveed
-```
 
 ## Security and design decisions
 
